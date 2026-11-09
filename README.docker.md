@@ -1,10 +1,10 @@
 # What is LWSAPP?
 
 This is a Spring Boot server application
-that serves the web services on http://learnwebservices.com site.
+that serves the web service on https://www.learnwebservices.com site.
 
-The main purpose of this site to provide a free, public, sample SOAP webservices
-for everyone. These webservices are designed to long live, so they can be
+The main purpose of this site to provide a free, public, sample SOAP webservice
+for everyone. This web service is designed to long live, so it can be
 used in tutorials, videos, blog posts, Stack Overflow, etc.
 
 # How to use this image?

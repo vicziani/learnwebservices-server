@@ -1,15 +1,15 @@
 # Repository for learnwebservices.com server application
 
 This repository contains the source of the Spring Boot server application 
-that serves the web services on http://learnwebservices.com site.
+that serves the web service on https://www.learnwebservices.com site.
 
-The main purpose of this site to provide a free, public, sample SOAP webservices
-for everyone. These webservices are designed to long live, so they can be
+The main purpose of this site to provide a free, public, sample SOAP webservice
+for everyone. This webservice is designed to long live, so it can be
 used in tutorials, videos, blog posts, Stack Overflow, etc.
 
 ## Run with Maven
 
-If you have at least 11 version of JDK installed, clone the
+If you have at least 21 version of JDK installed, clone the
 repository, then run the application with
 the following command in the root folder of the project.
 
@@ -33,7 +33,7 @@ Then check the `http://localhost:8080` address!
 
 ## About the author
 
-This site was developed by István Viczián, the author of the http://jtechlog.hu blog.
+This site was developed by István Viczián, the author of the https://www.jtechlog.hu blog.
 
 ## Licence
 
