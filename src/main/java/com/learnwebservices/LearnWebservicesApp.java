@@ -2,7 +2,7 @@ package com.learnwebservices;
 
 import com.learnwebservices.services.CorsProperties;
 import com.learnwebservices.services.hello.HelloEndpoint;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.apache.cxf.Bus;
 import org.apache.cxf.ext.logging.LoggingFeature;
 import org.apache.cxf.jaxws.EndpointImpl;
@@ -12,7 +12,6 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -24,16 +23,15 @@ import org.springframework.web.filter.ForwardedHeaderFilter;
 import java.util.List;
 
 @SpringBootApplication
-@Configuration
 @EnableConfigurationProperties(CorsProperties.class)
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class LearnWebservicesApp {
 
     public static void main(String[] args) {
         SpringApplication.run(LearnWebservicesApp.class, args);
     }
 
-    private Bus bus;
+    private final Bus bus;
 
     @Bean
     public ApplicationListener<ApplicationStartedEvent> initBus() {
