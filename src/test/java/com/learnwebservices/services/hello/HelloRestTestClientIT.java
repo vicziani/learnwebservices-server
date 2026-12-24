@@ -3,16 +3,18 @@ package com.learnwebservices.services.hello;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.http.MediaType;
-import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
-import java.nio.charset.StandardCharsets;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class HelloWebClientIT {
+@AutoConfigureRestTestClient
+class HelloRestTestClientIT {
 
     @Autowired
-    WebTestClient webClient;
+    RestTestClient restClient;
 
     @Test
     void hello() {
@@ -39,12 +41,12 @@ class HelloWebClientIT {
                 </soap:Envelope>
                 """;
 
-        webClient
+        restClient
                 .post()
                 .uri("/services/hello")
                 .contentType(MediaType.APPLICATION_XML)
                 .header("SOAPAction", "")
-                .bodyValue(request)
+                .body(request)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody().xml(response);
@@ -52,18 +54,18 @@ class HelloWebClientIT {
 
     @Test
     void services() {
-        webClient
+        restClient
                 .get()
                 .uri("/services")
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody()
-                .consumeWith(result -> new String(result.getResponseBody(), StandardCharsets.UTF_8).contains("HelloEndpoint"));
+                .expectBody(String.class)
+                .value(body -> assertThat(body).contains("HelloEndpoint"));
     }
 
     @Test
     void wsdl() {
-        webClient
+        restClient
                 .get()
                 .uri("/services/hello?wsdl")
                 .exchange()
