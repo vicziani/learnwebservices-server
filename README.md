@@ -9,7 +9,7 @@ used in tutorials, videos, blog posts, Stack Overflow, etc.
 
 ## Run with Maven
 
-If you have at least 21 version of JDK installed, clone the
+If you have at least 25 version of JDK installed, clone the
 repository, then run the application with
 the following command in the root folder of the project.
 
