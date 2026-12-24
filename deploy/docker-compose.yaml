@@ -1,0 +1,25 @@
+services:
+  lwsapp:
+    image: vicziani/lwsapp
+    container_name: lwsapp
+    environment:
+      - MANAGEMENT_ENDPOINTS_WEB_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
+      - APPLICATION_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
+    ports:
+      - 8080:8080
+    restart: unless-stopped
+  swag:
+    image: linuxserver/swag
+    container_name: swag
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - TZ=Europe/London
+      - URL=apps.learnwebservices.com
+      - VALIDATION=http
+    volumes:
+      - ./apps.learnwebservices.com.conf:/config/nginx/site-confs/apps.learnwebservices.com.conf
+    ports:
+      - 443:443
+      - 80:80
+    restart: unless-stopped
