@@ -1,13 +1,19 @@
 services:
   lwsapp:
-    image: vicziani/lwsapp
+    image: vicziani/lwsapp:${TAG:?}
+    user: "1000:1000"
     container_name: lwsapp
     environment:
       - MANAGEMENT_ENDPOINTS_WEB_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
       - APPLICATION_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
-    ports:
-      - 8080:8080
     restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    logging:
+      options: { max-size: "10m", max-file: "3" }  
   swag:
     image: linuxserver/swag
     container_name: swag
@@ -18,8 +24,12 @@ services:
       - URL=apps.learnwebservices.com
       - VALIDATION=http
     volumes:
+      - swag-config:/config
       - ./apps.learnwebservices.com.conf:/config/nginx/site-confs/apps.learnwebservices.com.conf
     ports:
       - 443:443
       - 80:80
     restart: unless-stopped
+
+volumes:
+  swag-config:

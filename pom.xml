@@ -5,7 +5,7 @@
 
     <groupId>learnwebservices</groupId>
     <artifactId>lwsapp</artifactId>
-    <version>4.0.0</version>
+    <version>${revision}</version>
     <packaging>jar</packaging>
 
     <parent>
@@ -16,6 +16,7 @@
     </parent>
 
     <properties>
+        <revision>0.0.0-SNAPSHOT</revision>
         <java.version>25</java.version>
         <cxf.version>4.2.4</cxf.version>
     </properties>
