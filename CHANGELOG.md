@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.0.0] - 2026-12-24
+
+- Use `@RequiredArgsConstructor` for dependency injection
+- Fixing some typos
+- Fixing `spring.application.name` property
+- Update Java (25), Spring Boot (4.1.2), Maven (3.10.0), CXF version (4.2.4)
+- Integration tests with `RestTestClient`
+- Server configuration
+- GitHub Actions workflow, release and deploy
+
 ## [4.0.0]
 
 - Remove temperature converter web service
