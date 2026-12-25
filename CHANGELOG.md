@@ -1,5 +1,10 @@
 # Changelog
 
+## Next release
+
+- Unit test for `GetHandlerFilter`
+- Documentation of the environment variables
+
 ## [5.0.0] - 2026-12-24
 
 - Use `@RequiredArgsConstructor` for dependency injection
