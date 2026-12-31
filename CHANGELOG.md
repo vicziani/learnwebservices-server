@@ -10,6 +10,7 @@
 - Set the log level to info in production (`docker-compose.yaml`)
 - Documentation of the environment variables
 - Deploy with Doco-CD instead of SSH, reorganize the `deploy` directory
+- Regenerate the native image metadata, in the new `reachability-metadata.json` format
 
 ## [5.0.0] - 2026-12-24
 
