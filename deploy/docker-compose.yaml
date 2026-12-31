@@ -6,6 +6,7 @@ services:
     environment:
       - MANAGEMENT_ENDPOINTS_WEB_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
       - APPLICATION_CORS_ALLOWED_ORIGINS=https://www.learnwebservices.com
+      - LOGGING_LEVEL_COM_LEARNWEBSERVICES=info
     restart: unless-stopped
     read_only: true
     tmpfs: [/tmp]

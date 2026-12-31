@@ -1,6 +1,8 @@
 package com.learnwebservices.services.hello;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.cxf.binding.soap.SoapFault;
+import org.apache.cxf.interceptor.Fault;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
@@ -20,6 +22,10 @@ public class SimpleHelloEndpoint implements HelloEndpoint {
     private WebServiceContext context;
 
     public HelloResponse sayHello(HelloRequest request) {
+        if (request == null || request.getName() == null) {
+            throw new SoapFault("The Name element is missing from the HelloRequest, check its name and namespace in the WSDL.",
+                    Fault.FAULT_CODE_CLIENT);
+        }
         log.debug("HelloRequest from '{}' with name '{}'", getUserAgent(), shorten(request.getName()));
         return new HelloResponse(String.format("Hello %s!", request.getName()));
     }

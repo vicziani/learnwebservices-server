@@ -2,7 +2,12 @@
 
 ## Next release
 
-- Unit test for `GetHandlerFilter`
+- **Breaking change**: only the `text/xml` content type is accepted, as SOAP 1.1 requires, the response is 415 for any other or missing `Content-Type`
+- **Breaking change**: `Client` fault instead of `Hello null!` when the `Name` element is missing
+- Error handling according to SOAP 1.1: 405 (with `Allow` header), 413, 415 HTTP status, and SOAP faults with proper fault codes and explanations
+- Allow the `Content-Type` and `SOAPAction` headers in CORS requests
+- `GetHandlerFilter` replaced by `SoapHttpRequestFilter`
+- Set the log level to info in production (`docker-compose.yaml`)
 - Documentation of the environment variables
 
 ## [5.0.0] - 2026-12-24

@@ -38,6 +38,7 @@ function callWebservice(name, onSuccess, onError) {
 
   const fetchData = {
      method: "POST",
+     headers: { "Content-Type": "text/xml; charset=utf-8" },
      body: request
   };
 

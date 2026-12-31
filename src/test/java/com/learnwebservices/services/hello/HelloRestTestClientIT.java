@@ -44,7 +44,7 @@ class HelloRestTestClientIT {
         restClient
                 .post()
                 .uri("/services/hello")
-                .contentType(MediaType.APPLICATION_XML)
+                .contentType(MediaType.TEXT_XML)
                 .header("SOAPAction", "")
                 .body(request)
                 .exchange()
