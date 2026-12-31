@@ -1,7 +1,7 @@
 services:
   lwsapp:
     # The version is updated by the deploy job of the GitHub Actions workflow
-    image: vicziani/lwsapp:5.0.0
+    image: vicziani/lwsapp:6.0.0
     user: "1000:1000"
     container_name: lwsapp
     environment:
