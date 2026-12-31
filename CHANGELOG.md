@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release
+## [6.0.0] - 2026-12-31
 
 - **Breaking change**: only the `text/xml` content type is accepted, as SOAP 1.1 requires, the response is 415 for any other or missing `Content-Type`
 - **Breaking change**: `Client` fault instead of `Hello null!` when the `Name` element is missing
