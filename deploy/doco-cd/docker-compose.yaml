@@ -1,0 +1,24 @@
+# Doco-CD deploys deploy/lws to the production server from the master branch.
+# This file is installed manually on the server, see README.md.
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.146.0
+    container_name: doco-cd
+    # Only polling is used, so there are no published ports, webhook secret or Git token
+    environment:
+      TZ: Europe/London
+      POLL_CONFIG: |
+        - url: https://github.com/vicziani/learnwebservices-server.git
+          reference: master
+          interval: 3m
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  data:

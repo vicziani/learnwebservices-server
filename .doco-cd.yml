@@ -1,0 +1,5 @@
+# Deployment configuration of Doco-CD, see https://doco.cd/
+
+# Compose project name, the name of the swag-config volume depends on it
+name: lws
+working_dir: deploy/lws

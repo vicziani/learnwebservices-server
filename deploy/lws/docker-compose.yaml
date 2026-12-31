@@ -1,6 +1,7 @@
 services:
   lwsapp:
-    image: vicziani/lwsapp:${TAG:?}
+    # The version is updated by the deploy job of the GitHub Actions workflow
+    image: vicziani/lwsapp:5.0.0
     user: "1000:1000"
     container_name: lwsapp
     environment:
@@ -26,7 +27,7 @@ services:
       - VALIDATION=http
     volumes:
       - swag-config:/config
-      - ./apps.learnwebservices.com.conf:/config/nginx/site-confs/apps.learnwebservices.com.conf
+      - ./swag/apps.learnwebservices.com.conf:/config/nginx/site-confs/apps.learnwebservices.com.conf
     ports:
       - 443:443
       - 80:80

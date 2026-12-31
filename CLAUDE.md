@@ -28,9 +28,9 @@ No linter is configured. `src/test/lws.http` has sample requests for manual test
 - **Wiring is in `LearnWebservicesApp`**: endpoint publication, SOAP message logging on the CXF bus, `ForwardedHeaderFilter` (so the generated WSDL has the right address behind the reverse proxy) and `CorsFilter`.
 - **URLs**: CXF is mounted at its default `/services`, and the endpoint is published at `/hello`, giving `/services/hello`. The CORS mapping is registered as `/hello/**`, without the `/services` prefix.
 - **Error handling is generic**, in the `services.errorhandling` package. `SoapHttpRequestFilter` rejects non-SOAP requests with a plain text 405, 415 (only `text/xml` is accepted) or 413, but lets GET `?wsdl` through. `MissingOperationInterceptor` rejects an empty SOAP Body, `SoapFaultInterceptor` sets the SOAP 1.1 fault code and explanation, `DebugFaultListener` keeps faults at debug level in the log. A new service has to be published with `publish(...)` and its path added to `SERVICE_PATHS` in `LearnWebservicesApp`.
-- **CORS is configured in two places**: `application.cors.allowed-origins` for the web service (`CorsProperties`) and `management.endpoints.web.cors.*` for Actuator. Production overrides both through environment variables in `deploy/docker-compose.yaml`.
+- **CORS is configured in two places**: `application.cors.allowed-origins` for the web service (`CorsProperties`) and `management.endpoints.web.cors.*` for Actuator. Production overrides both through environment variables in `deploy/lws/docker-compose.yaml`.
 - **Static test page**: `src/main/resources/static` has a small page that builds the SOAP envelope by hand, so it must follow any change in the message format.
-- **Request size is limited to 4 KB** in `deploy/apps.learnwebservices.com.conf` (nginx); `application.properties` also sets a 4 KB Tomcat form post limit.
+- **Request size is limited to 4 KB** in `deploy/lws/swag/apps.learnwebservices.com.conf` (nginx); `application.properties` also sets a 4 KB Tomcat form post limit.
 
 ### Native image
 
@@ -39,7 +39,8 @@ The default published image is a GraalVM native one, while tests run on the JVM,
 ## Release and deployment
 
 - The version comes from the Git tag through Maven CI Friendly Versions (`-Drevision=...`). `pom.xml` stays at `0.0.0-SNAPSHOT`; do not bump it.
-- Pushing a tag such as `5.0.0` (no `v` prefix) publishes the Docker images (`<version>` and `latest` native, `<version>-jvm` from the `Dockerfile`), creates a GitHub release and **deploys to production**. Other pushes only build and test.
-- The files in `deploy/` are installed on the server manually; the pipeline only runs `deploy-app <version>` over SSH.
+- Pushing a tag such as `5.0.0` (no `v` prefix) publishes the Docker images (`<version>` and `latest` native, `<version>-jvm` from the `Dockerfile`), creates a GitHub release and **deploys to production**: the `deploy` job commits the version to `deploy/lws/docker-compose.yaml` on `master`. Other pushes only build and test.
+- Doco-CD on the server polls `master` and deploys `deploy/lws` (configured in `.doco-cd.yml`). **Any change under `deploy/lws` pushed to `master` goes live without a release**, so do not rely there on unreleased application features. Do not change the project name `lws`, the certificate volume depends on it.
+- `deploy/doco-cd` (Doco-CD itself) is installed on the server manually.
 - Record changes under `## Next release` in `CHANGELOG.md`.
 - `README.docker.md` documents the image and its environment variables; update it when configuration changes.

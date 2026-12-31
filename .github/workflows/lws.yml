@@ -116,16 +116,25 @@ jobs:
     needs: release
     runs-on: ubuntu-latest
     concurrency: production
+    permissions:
+      contents: write
     steps:
-      - name: Deploy to production
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: master
+      - name: Set the production version
+        # Doco-CD on the production server polls the master branch, and deploys this change
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          COMPOSE_FILE: deploy/lws/docker-compose.yaml
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${DEPLOY_KEY}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "${DEPLOY_KNOWN_HOSTS}" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
-            "deploy@${DEPLOY_HOST}" sudo /usr/local/bin/deploy-app "${VERSION}"
+          sed -i -E "s|(image: ${IMAGE_NAME}:).*|\1${VERSION}|" "${COMPOSE_FILE}"
+          grep -qE "image: ${IMAGE_NAME}:${VERSION//./\\.}$" "${COMPOSE_FILE}"
+          if git diff --quiet; then
+            echo "Version ${VERSION} is already set"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy ${VERSION}" "${COMPOSE_FILE}"
+          git push origin master
